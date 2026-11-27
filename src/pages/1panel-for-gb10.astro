@@ -20,6 +20,9 @@ const heroKeywords = [
   "Dell Pro Max",
   "ThinkStation PGX",
   "ASUS ASCENT GX10",
+  "HP ZGX Nano",
+  "MSI EdgeXpert",
+  "LinSeer MegaCube",
 ];
 
 // 产品图均取自各厂商官方产品资料，统一处理为 680×420 白底
@@ -53,6 +56,24 @@ const devices = [
     note: "Lenovo",
     image: "/images/gb10/devices/lenovo-thinkstation-pgx.webp",
     alt: "联想 ThinkStation PGX 便携式 AI 工作站",
+  },
+  {
+    name: "惠普 HP ZGX Nano",
+    note: "HP",
+    image: "/images/gb10/devices/hp-zgx-nano.webp",
+    alt: "惠普 HP ZGX Nano 桌面 AI 工作站",
+  },
+  {
+    name: "微星 MSI EdgeXpert",
+    note: "MSI",
+    image: "/images/gb10/devices/msi-edgexpert.webp",
+    alt: "微星 MSI EdgeXpert 桌面 AI 主机",
+  },
+  {
+    name: "新华三 LinSeer MegaCube",
+    note: "H3C",
+    image: "/images/gb10/devices/h3c-linseer-megacube.webp",
+    alt: "新华三 H3C LinSeer MegaCube 桌面 AI 工作站",
   },
 ];
 
@@ -111,7 +132,7 @@ const clusterGb10Specs = [
 
 const pageTitle = "1Panel for GB10 解决方案 - NVIDIA GB10（DGX Spark 等）桌面超算的最佳管家";
 const pageDescription =
-  "1Panel for GB10 解决方案：NVIDIA GB10（DGX Spark 等）桌面超算的最佳管家，已适配 NVIDIA DGX Spark、超聚变 FusionXpark、Dell Pro Max、ASUS ASCENT GX10、联想 ThinkStation PGX 等机型，提供 GPU 实时状态与监控、智能体一键部署、模型一键部署和内置 AI 网关能力。";
+  "1Panel for GB10 解决方案：NVIDIA GB10（DGX Spark 等）桌面超算的最佳管家，已适配 NVIDIA DGX Spark、超聚变 FusionXpark、Dell Pro Max、ASUS ASCENT GX10、联想 ThinkStation PGX、惠普 HP ZGX Nano、微星 MSI EdgeXpert、新华三 LinSeer MegaCube 等机型，提供 GPU 实时状态与监控、智能体一键部署、模型一键部署和内置 AI 网关能力。";
 const gb10Schema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -155,6 +176,10 @@ const gb10Schema = {
     "Dell Pro Max",
     "ASUS ASCENT GX10",
     "ThinkStation PGX",
+    "HP ZGX Nano",
+    "MSI EdgeXpert",
+    "LinSeer MegaCube",
+    "H3C LinSeer MegaCube",
     "GPU 监控",
     "智能体部署",
     "模型部署",
@@ -193,7 +218,7 @@ const gb10Schema = {
             <p class="fade-in-up mx-auto mt-6 max-w-3xl text-lg leading-relaxed text-gray-600 sm:text-xl" style="animation-delay: 0.2s;">
               NVIDIA GB10（DGX Spark 等）桌面超算的最佳管家，无论是管理单台设备，还是管理<span class="whitespace-nowrap">4 台组成的集群</span>，1Panel 都可以<span class="whitespace-nowrap">轻松管理</span>。
             </p>
-            <div class="fade-in-up mt-8 flex flex-wrap justify-center gap-3" style="animation-delay: 0.3s;">
+            <div class="fade-in-up mx-auto mt-8 flex max-w-[41rem] flex-wrap justify-center gap-3" style="animation-delay: 0.3s;">
               {heroKeywords.map((keyword) => (
                 <span class="rounded-md border border-blue-100 bg-white px-4 py-2 text-sm font-semibold text-1panel shadow-sm">
                   {keyword}
@@ -299,7 +324,7 @@ const gb10Schema = {
             </p>
           </div>
 
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {devices.map((device, index) => (
               <div
                 class="fade-in-up flex flex-col rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-all duration-300 hover:border-blue-200 hover:shadow-md"
