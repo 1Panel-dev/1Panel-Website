@@ -114,6 +114,33 @@ const dualGb10Stats = [
   { value: "<70", unit: "°C", label: "GPU 温度" },
 ];
 
+// 单台 GB10 部署 Qwen4-35B-A3B 的实测亮点，取自《1Panel AI 一体机（方案一）实测报告》
+const singleGb10Stats = [
+  { value: "246.59", unit: "tok/s", label: "NVFP4 短对话整机峰值吞吐" },
+  { value: "+57.25", unit: "%", label: "同场景峰值吞吐提升（对比 FP8）" },
+  { value: "0.26", unit: "s", label: "NVFP4 单并发平均首字延时" },
+  { value: "125.38", unit: "tok/s", label: "NVFP4 84K AI 编程场景峰值" },
+];
+
+const singleGb10Points = [
+  {
+    label: "本地承载",
+    text: "128GB 统一内存覆盖 1K 短对话到 84K 超长输入，五类场景全部在单台设备上跑通。",
+  },
+  {
+    label: "FP8 精度",
+    text: "四组通用业务场景峰值 141.13～156.81 tokens/s，84K AI 编程 / Agent 峰值 64.19 tokens/s。",
+  },
+  {
+    label: "NVFP4 精度",
+    text: "四组通用业务场景峰值 212.33～246.59 tokens/s，84K AI 编程 / Agent 峰值 125.38 tokens/s。",
+  },
+  {
+    label: "生产选型",
+    text: "NVFP4 同并发吞吐提升 47.70%～57.99%、首字延时降低 17.19%～27.23%，切换前需用自有数据做质量回归。",
+  },
+];
+
 // 4 GB10 集群方案的压测数据，取自《4 x GB10 集群部署 DeepSeek V4.1-Flash》
 const clusterGb10Stats = [
   { value: "6", unit: "路并发", label: "压测并发路数" },
@@ -537,6 +564,67 @@ const gb10Schema = {
                 </p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 单台 GB10 实测：Qwen4-35B-A3B -->
+      <section id="single-gb10-benchmark" class="border-t border-blue-100 bg-white py-16 lg:py-24">
+        <div class="container-custom">
+          <div class="mx-auto max-w-3xl text-center">
+            <span class="inline-flex items-center rounded-full bg-blue-600 px-3 py-1 text-xs font-bold tracking-wide text-white shadow-sm">
+              单台 GB10 实测
+            </span>
+            <h2 class="mt-5 text-3xl font-bold leading-tight text-gray-900 [text-wrap:balance] lg:text-4xl">
+              单台 GB10，
+              <span class="block text-1panel">跑得动 Qwen4-35B-A3B</span>
+            </h2>
+            <p class="mt-5 text-lg leading-relaxed text-gray-600">
+              在 1Panel 中用 vLLM 管理部署 <span class="whitespace-nowrap">Qwen4-35B-A3B</span>，FP8 与 NVFP4 两种精度各 30 个并发测试点，覆盖从 <span class="whitespace-nowrap">1K 短对话</span>到 <span class="whitespace-nowrap">84K AI 编程 / Agent</span> 五类场景。
+            </p>
+          </div>
+
+          <div class="mt-10 rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-white p-6 shadow-sm sm:p-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <p class="text-sm font-bold text-gray-900">实测亮点</p>
+                <a
+                  href="/blog/1panel-ai-appliance-plan1-benchmark.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group inline-flex items-center gap-1 text-xs font-semibold text-blue-700 transition-colors duration-200 hover:text-blue-800"
+                >
+                  查看详细测评报告
+                  <Icon name="carbon:arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </a>
+              </div>
+              <p class="text-xs leading-relaxed text-gray-500">
+                单台 GB10 · 五类场景 · 60 个并发测试点
+              </p>
+            </div>
+
+            <dl class="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+              {singleGb10Stats.map((item) => (
+                <div class="rounded-lg bg-white px-4 py-3.5 ring-1 ring-blue-100">
+                  <dt class="flex items-baseline gap-x-1">
+                    <span class="text-2xl font-extrabold leading-none text-1panel lg:text-3xl">{item.value}</span>
+                    <span class="text-xs font-semibold text-gray-500">{item.unit}</span>
+                  </dt>
+                  <dd class="mt-2 text-xs leading-relaxed text-gray-600">{item.label}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+              {singleGb10Points.map((point) => (
+                <li class="flex items-start gap-x-2.5">
+                  <Icon name="carbon:checkmark-filled" class="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                  <span class="text-sm leading-relaxed text-gray-600">
+                    <strong class="text-gray-900">{point.label}：</strong>{point.text}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
