@@ -428,16 +428,31 @@ const gb10Schema = {
 
           <!-- 整机产品图 + 方案组成 -->
           <div class="mt-10 grid grid-cols-1 gap-6 lg:mt-12 xl:grid-cols-[1.12fr_0.88fr] xl:items-stretch xl:gap-8">
-            <figure class="overflow-hidden rounded-xl shadow-sm ring-1 ring-slate-900/5">
+            <figure class="group relative overflow-hidden rounded-xl shadow-sm ring-1 ring-slate-900/5">
               <img
                 src="/images/gb10/1p-gb10-cluster-4x.webp"
                 alt="4 台 GB10 装入 10 寸 6U 桌面机柜，通过一台 400G 交换机组成高速 RDMA 网络，节点地址为 10.0.1.1 至 10.0.1.4"
                 width="1300"
                 height="650"
-                class="block h-full w-full object-cover"
+                class="block h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 loading="lazy"
                 decoding="async"
               />
+              <a
+                href="https://www.bilibili.com/video/BV1ypkyzWELY/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="absolute inset-0 flex items-end justify-end p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 sm:p-4"
+                aria-label="在哔哩哔哩观看 4 台 GB10 沉浸式装机视频，时长 48 秒（新窗口打开）"
+              >
+                <span class="inline-flex items-center gap-2 rounded-full bg-slate-900/75 py-1.5 pl-1.5 pr-3 text-xs font-bold leading-none text-white shadow-lg ring-1 ring-white/20 backdrop-blur-sm transition-colors duration-300 group-hover:bg-slate-900/90 group-hover:ring-white/35 sm:py-2 sm:pl-2 sm:pr-3.5 sm:text-sm">
+                  <span class="flex h-5 w-5 items-center justify-center rounded-full bg-white text-slate-900 transition-transform duration-300 group-hover:scale-110 sm:h-6 sm:w-6">
+                    <Icon name="carbon:play-filled" class="h-3 w-3 translate-x-[1px] sm:h-3.5 sm:w-3.5" />
+                  </span>
+                  沉浸式装机视频
+                  <span class="hidden text-[11px] font-semibold text-white/60 sm:inline">00:48</span>
+                </span>
+              </a>
             </figure>
 
             <div class="flex flex-col rounded-xl border border-blue-100 bg-white p-5 shadow-sm sm:p-6">
