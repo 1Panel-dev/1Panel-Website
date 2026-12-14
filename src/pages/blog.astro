@@ -45,7 +45,6 @@ const toSiteUrl = (url: string) => {
 };
 const homeUrl = toAbsoluteUrl("/", siteUrl);
 const blogUrl = toAbsoluteUrl("/blog.html", siteUrl);
-const schemaBlogPosts = blogPosts.map((post) => ({ ...post, url: toSiteUrl(post.url) }));
 const schemaPagePosts = pagePosts.map((post) => ({ ...post, url: toSiteUrl(post.url) }));
 const structuredData = [
   createBreadcrumbSchema([
@@ -56,7 +55,7 @@ const structuredData = [
     name: BLOG_SECTION_NAME,
     description: pageDescription,
     url: blogUrl,
-    posts: schemaBlogPosts,
+    posts: schemaPagePosts,
     dateModified: latestDate,
     siteUrl,
   }),
@@ -76,13 +75,7 @@ const structuredData = [
     url: blogUrl,
     inLanguage: "zh-CN",
     dateModified: pageLatestDate,
-    hasPart: schemaPagePosts.map((post) => ({
-      "@type": "BlogPosting",
-      headline: post.title,
-      url: post.url,
-      datePublished: post.date,
-      dateModified: post.date,
-    })),
+    hasPart: schemaPagePosts.map((entry) => ({ "@id": `${entry.url}#article` })),
   },
 ];
 const nextPagePath = totalPages > 1 ? getBlogPagePath(2) : null;

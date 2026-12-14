@@ -1,0 +1,24 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  class: string;
+}
+
+const { src, ...attributes } = Astro.props;
+---
+
+<Image
+  src={src}
+  width={1216}
+  widths={[480, 768, 1216, Math.min(src.width, 2432)]}
+  sizes="(min-width: 1280px) 1216px, (min-width: 1024px) calc(100vw - 64px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+  format="webp"
+  quality={85}
+  loading="eager"
+  fetchpriority="high"
+  {...attributes}
+/>

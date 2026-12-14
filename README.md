@@ -60,6 +60,9 @@ pnpm dev
 # 生成静态站点，产物输出到 dist/
 pnpm build
 
+# 检查生产站点的页面元数据、站点地图和 llms.txt 站内链接（可选，Python 3.9+）
+python3 scripts/check-seo.py
+
 # 本地预览构建结果
 pnpm preview
 ```

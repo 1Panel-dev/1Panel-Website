@@ -9,6 +9,7 @@ import {
   createBreadcrumbSchema,
   toAbsoluteUrl,
 } from "../lib/seo";
+import BlogPreview from "../components/BlogPreview.astro";
 import blogData from "../data/blog-posts.json";
 import "../styles/global.css";
 
@@ -816,11 +817,11 @@ const productSchema = {
                 class="group flex flex-col rounded-lg overflow-hidden bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl border border-gray-100"
               >
                 <div class="relative aspect-[16/9] overflow-hidden bg-gray-50">
-                  <img
+                  <BlogPreview
                     src={post.cover}
                     alt={post.title}
                     class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
+                    sizes="(min-width: 1280px) 390px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, 95vw"
                   />
                 </div>
                 <div class="flex flex-1 flex-col p-6">

@@ -3,6 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Statistics from "../components/Statistics.astro";
+import ProductPreview from "../components/ProductPreview.astro";
+import previewImage from "../../public/images/1p-model-management.png";
 import { Icon } from "astro-icon/components";
 import {
   SITE_URL,
@@ -103,8 +105,8 @@ const modelManagementSchema = {
   description={pageDescription}
   canonical="/model-management.html"
   image="/images/1p-model-management.png"
-  imageWidth={3432}
-  imageHeight={2172}
+  imageWidth={previewImage.width}
+  imageHeight={previewImage.height}
   imageAlt="1Panel 模型管理 - 模型广场"
   keywords={[
     "1Panel 模型管理",
@@ -164,13 +166,10 @@ const modelManagementSchema = {
           <div class="fade-in-up mt-8" style="animation-delay: 0.35s;">
             <div class="relative overflow-hidden rounded-lg shadow-2xl shadow-blue-100/70">
               <div class="relative overflow-hidden rounded-lg bg-white">
-                <img
-                  src="/images/1p-model-management.png"
+                <ProductPreview
+                  src={previewImage}
                   alt="1Panel 模型管理 - 模型广场中的精选模型列表"
-                  width="1920"
-                  height="984"
                   class="h-auto w-full object-contain"
-                  loading="eager"
                 />
               </div>
             </div>

@@ -3,6 +3,10 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Statistics from "../components/Statistics.astro";
+import ProductPreview from "../components/ProductPreview.astro";
+import previewImage from "../../public/images/ai-gateway/overview.png";
+import { Image } from "astro:assets";
+import installImage from "../../public/images/ai-gateway/install-appstore.png";
 import { Icon } from "astro-icon/components";
 import {
   SITE_URL,
@@ -172,13 +176,10 @@ const aiGatewaySchema = {
           <div class="fade-in-up mt-8" style="animation-delay: 0.35s;">
             <div class="relative overflow-hidden rounded-lg shadow-2xl shadow-blue-100/70">
               <div class="relative overflow-hidden rounded-lg bg-gray-50">
-                <img
-                  src="/images/ai-gateway/overview.png"
+                <ProductPreview
+                  src={previewImage}
                   alt="1Panel AI 网关产品界面"
-                  width="2560"
-                  height="1291"
                   class="h-auto w-full object-contain"
-                  loading="eager"
                 />
               </div>
             </div>
@@ -342,11 +343,14 @@ cd 1panel-ai-gateway-v1.4.0-linux-amd64
               </ol>
 
               <figure class="mt-5 overflow-hidden rounded-lg ring-1 ring-gray-200/70">
-                <img
-                  src="/images/ai-gateway/install-appstore.png"
+                <Image
+                  src={installImage}
                   alt="1Panel 应用商店中的应用列表，「1Panel AI 网关」位于左上角"
-                  width="1280"
-                  height="810"
+                  width={600}
+                  widths={[360, 600, 900, 1280]}
+                  sizes="(min-width: 1024px) 442px, (min-width: 640px) calc(100vw - 98px), calc(100vw - 82px)"
+                  format="webp"
+                  quality={85}
                   class="block h-auto w-full"
                   loading="lazy"
                 />

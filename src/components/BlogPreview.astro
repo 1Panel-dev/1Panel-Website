@@ -1,0 +1,37 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes: string;
+  article?: boolean;
+  reuseOriginal?: boolean;
+  class: string;
+}
+
+const { src, sizes, article = false, reuseOriginal = false, ...attributes } = Astro.props;
+const covers = import.meta.glob<{ default: ImageMetadata }>([
+  "../../public/images/blog/*/cover*.{png,jpg,jpeg,webp}",
+  "!../../public/images/blog/v1-10-12/cover.png",
+]);
+const cover = (await covers[`../../public${src}`]?.())?.default;
+const widths = article ? [480, 896, 1344] : [320, 480, 896];
+const loading = article ? "eager" : "lazy";
+---
+
+{cover && !reuseOriginal ? (
+  <Image
+    src={cover}
+    width={Math.min(cover.width, article ? 896 : 480)}
+    widths={[...new Set(widths.map((width) => Math.min(width, cover.width)))]}
+    sizes={sizes}
+    format="webp"
+    quality={82}
+    loading={loading}
+    {...attributes}
+  />
+) : (
+  <img src={src} width={cover?.width} height={cover?.height} loading={loading} decoding="async" {...attributes} />
+)}
