@@ -3,6 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Statistics from "../components/Statistics.astro";
+import ProductPreview from "../components/ProductPreview.astro";
+import previewImage from "../../public/images/1p-agent-management.png";
 import { Icon } from "astro-icon/components";
 import {
   SITE_URL,
@@ -105,8 +107,8 @@ const agentManagementSchema = {
   description={pageDescription}
   canonical="/agent-management.html"
   image="/images/1p-agent-management.png"
-  imageWidth={3482}
-  imageHeight={1786}
+  imageWidth={previewImage.width}
+  imageHeight={previewImage.height}
   imageAlt="1Panel 智能体管理 - 智能体列表与 OpenClaw 配置面板"
   keywords={[
     "1Panel 智能体管理",
@@ -165,13 +167,10 @@ const agentManagementSchema = {
           <div class="fade-in-up mt-8" style="animation-delay: 0.35s;">
             <div class="relative overflow-hidden rounded-lg shadow-2xl shadow-blue-100/70">
               <div class="relative overflow-hidden rounded-lg bg-white">
-                <img
-                  src="/images/1p-agent-management.png"
+                <ProductPreview
+                  src={previewImage}
                   alt="1Panel 智能体管理 - 智能体列表与 OpenClaw 配置面板，可接入微信、QQ、企业微信、钉钉、飞书等频道"
-                  width="3482"
-                  height="1786"
                   class="h-auto w-full object-contain"
-                  loading="eager"
                 />
               </div>
             </div>

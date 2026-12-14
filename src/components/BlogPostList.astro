@@ -1,5 +1,6 @@
 ---
 import { getBlogPostPreviewImage, type BlogPost } from "../lib/blog";
+import BlogPreview from "./BlogPreview.astro";
 import BlogPagination from "./BlogPagination.astro";
 
 const { posts, currentPage, totalPages } = Astro.props as {
@@ -23,10 +24,10 @@ const postCards = posts.map((post) => ({
         >
           {post.previewImage && (
             <a href={post.path} class="block overflow-hidden rounded-md bg-gray-100">
-              <img
+              <BlogPreview
                 src={post.previewImage}
                 alt={post.title}
-                loading="lazy"
+                sizes="(min-width: 768px) 220px, calc(100vw - 66px)"
                 class="aspect-video h-full w-full object-cover transition duration-300 hover:scale-105"
               />
             </a>

@@ -1,6 +1,7 @@
 ---
 import Footer from "../../components/Footer.astro";
 import Header from "../../components/Header.astro";
+import BlogPreview from "../../components/BlogPreview.astro";
 import BlogPostList from "../../components/BlogPostList.astro";
 import Statistics from "../../components/Statistics.astro";
 import Layout from "../../layouts/Layout.astro";
@@ -74,6 +75,11 @@ const articleKeywords = post ? getBlogPostKeywords(post) : [];
 const keywords = isListPage
   ? BLOG_KEYWORDS
   : Array.from(new Set([...DEFAULT_KEYWORDS, ...articleKeywords]));
+// 早期正文从 h1 开始，文章标题已是 h1，正文的各级标题整体下移一级。
+const shiftHeadings = post && /<h1\b/i.test(post.content);
+const articleHtml = shiftHeadings
+  ? post.content.replace(/<(\/?)h([1-5])\b/gi, (_, slash, level) => `<${slash}h${Number(level) + 1}`)
+  : post?.content;
 const articleWordCount = post
   ? post.content.replace(/<[^>]+>/g, "").replace(/\s+/g, "").length
   : undefined;
@@ -85,7 +91,6 @@ const toSiteUrl = (url: string) => {
 const homeUrl = toAbsoluteUrl("/", siteUrl);
 const blogUrl = toAbsoluteUrl("/blog.html", siteUrl);
 const canonicalUrl = toAbsoluteUrl(canonical, siteUrl);
-const schemaBlogPosts = blogPosts.map((item) => ({ ...item, url: toSiteUrl(item.url) }));
 const schemaPagePosts = pagePosts.map((item) => ({ ...item, url: toSiteUrl(item.url) }));
 const postUrl = post ? toSiteUrl(post.url) : undefined;
 const structuredData = isListPage
@@ -99,7 +104,7 @@ const structuredData = isListPage
         name: BLOG_SECTION_NAME,
         description: pageDescription,
         url: blogUrl,
-        posts: schemaBlogPosts,
+        posts: schemaPagePosts,
         dateModified: latestDate,
         siteUrl,
       }),
@@ -119,13 +124,7 @@ const structuredData = isListPage
         url: canonicalUrl,
         inLanguage: "zh-CN",
         dateModified: pageLatestDate,
-        hasPart: schemaPagePosts.map((item) => ({
-          "@type": "BlogPosting",
-          headline: item.title,
-          url: item.url,
-          datePublished: item.date,
-          dateModified: item.date,
-        })),
+        hasPart: schemaPagePosts.map((entry) => ({ "@id": `${entry.url}#article` })),
       },
     ]
   : [
@@ -229,8 +228,17 @@ const ogType = isListPage ? "website" : "article";
               <div class="mt-5 flex flex-wrap items-center gap-3 text-sm text-gray-500">
                 <time datetime={post.date}>{post.dateText}</time>
               </div>
-              {post.cover && <img src={post.cover} alt={post.title} class="mt-8 w-full rounded-lg border border-gray-100 object-cover" />}
-              <div class="blog-content mt-10 border-t border-gray-200 pt-10" set:html={post.content} />
+              {post.cover && (
+                <BlogPreview
+                  article
+                  src={post.cover}
+                  reuseOriginal={post.content.includes(post.cover)}
+                  alt={post.title}
+                  sizes="(min-width: 960px) 896px, calc(100vw - 32px)"
+                  class="mt-8 w-full rounded-lg border border-gray-100 object-cover"
+                />
+              )}
+              <div class="blog-content mt-10 border-t border-gray-200 pt-10" class:list={{ "shift-headings": shiftHeadings }} set:html={articleHtml} />
             </div>
           </article>
         )
@@ -251,7 +259,7 @@ const ogType = isListPage ? "website" : "article";
     margin-top: 1rem;
   }
 
-  .blog-content h1,
+  .blog-content.shift-headings h5,
   .blog-content h2,
   .blog-content h3,
   .blog-content h4 {
@@ -261,14 +269,16 @@ const ogType = isListPage ? "website" : "article";
     margin-top: 2rem;
   }
 
-  .blog-content h1 {
+  .blog-content.shift-headings h2 {
     font-size: 1.625rem;
   }
 
+  .blog-content.shift-headings h3,
   .blog-content h2 {
     font-size: 1.375rem;
   }
 
+  .blog-content.shift-headings h4,
   .blog-content h3 {
     font-size: 1.25rem;
   }

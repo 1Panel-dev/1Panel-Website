@@ -39,11 +39,8 @@ function normalizeSiteUrl(siteUrl: string = SITE_URL) {
 }
 
 function normalizeBasePath(basePath: string = DEFAULT_BASE_PATH) {
-  if (basePath === "." || basePath === "./" || basePath === "/") {
-    return "/";
-  }
-
-  return `/${basePath.replace(/^\/+|\/+$/g, "")}/`;
+  const path = basePath.replace(/^\/+|\/+$/g, "");
+  return !path || path === "." ? "/" : `/${path}/`;
 }
 
 export function withBasePath(path: string, basePath: string = DEFAULT_BASE_PATH) {
@@ -166,7 +163,8 @@ export function createWebPageSchema({
       "@id": `${resolvedSiteUrl}/#website`,
     },
     about: {
-      "@type": "Thing",
+      "@id": `${resolvedSiteUrl}/#software`,
+      "@type": "SoftwareApplication",
       name: SITE_NAME,
     },
     publisher: {
@@ -239,6 +237,7 @@ export function createBlogPostingSchema({
       "@id": `${resolvedSiteUrl}/blog.html#blog`,
     },
     about: {
+      "@id": `${resolvedSiteUrl}/#software`,
       "@type": "SoftwareApplication",
       name: SITE_NAME,
       url: `${resolvedSiteUrl}/`,
@@ -279,6 +278,7 @@ export function createBlogSchema({
     },
     blogPost: posts.map((post) => ({
       "@type": "BlogPosting",
+      "@id": `${post.url}#article`,
       headline: post.title,
       url: post.url,
       datePublished: post.date,
@@ -322,11 +322,7 @@ export function createItemListSchema({
       position: index + 1,
       url: item.url,
       item: {
-        "@type": "BlogPosting",
-        headline: item.title,
-        url: item.url,
-        ...(item.date ? { datePublished: item.date, dateModified: item.date } : {}),
-        ...(item.description ? { description: item.description } : {}),
+        "@id": `${item.url}#article`,
       },
     })),
   };
@@ -367,15 +363,18 @@ export function createSoftwareApplicationSchema(
     name: SITE_NAME,
     url: `${resolvedSiteUrl}/`,
     description: DEFAULT_DESCRIPTION,
+    mainEntityOfPage: { "@id": `${resolvedSiteUrl}/#webpage` },
     applicationCategory: "DeveloperApplication",
     operatingSystem: "Linux",
     image: toAbsoluteUrl(DEFAULT_OG_IMAGE, siteUrl, basePath),
-    screenshot: toAbsoluteUrl("/images/dashboard-preview.png", siteUrl, basePath),
-    downloadUrl: GITHUB_URL,
+    screenshot: toAbsoluteUrl(DEFAULT_OG_IMAGE, siteUrl, basePath),
+    downloadUrl: `${GITHUB_URL}/releases`,
     softwareHelp: DOCS_URL,
     isAccessibleForFree: true,
     offers: {
       "@type": "Offer",
+      name: "1Panel 社区版",
+      url: `${resolvedSiteUrl}/versions.html`,
       price: "0",
       priceCurrency: "CNY",
     },

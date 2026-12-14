@@ -3,6 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Statistics from "../components/Statistics.astro";
+import ProductPreview from "../components/ProductPreview.astro";
+import previewImage from "../../public/images/enterprise-user-management.png";
 import { Icon } from "astro-icon/components";
 import {
   SITE_URL,
@@ -167,8 +169,8 @@ const userManagementSchema = {
   description={pageDescription}
   canonical="/user-management.html"
   image="/images/enterprise-user-management.png"
-  imageWidth={3426}
-  imageHeight={1808}
+  imageWidth={previewImage.width}
+  imageHeight={previewImage.height}
   imageAlt="1Panel 企业版用户及认证管理界面"
   modifiedTime="2026-08-26"
   keywords={[
@@ -229,11 +231,10 @@ const userManagementSchema = {
           <div class="fade-in-up mt-8" style="animation-delay: 0.35s;">
             <div class="relative overflow-hidden rounded-lg shadow-2xl shadow-blue-100/70">
               <div class="relative overflow-hidden rounded-lg bg-gray-50">
-                <img
-                  src="/images/enterprise-user-management.png"
+                <ProductPreview
+                  src={previewImage}
                   alt="1Panel 用户及认证管理功能介绍"
                   class="h-auto w-full object-cover"
-                  loading="eager"
                 />
               </div>
             </div>

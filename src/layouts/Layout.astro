@@ -41,8 +41,8 @@ const {
   schemaName = socialTitle,
   image = DEFAULT_OG_IMAGE,
   imageAlt = socialTitle,
-  imageWidth,
-  imageHeight,
+  imageWidth = image === DEFAULT_OG_IMAGE ? 2237 : undefined,
+  imageHeight = image === DEFAULT_OG_IMAGE ? 1377 : undefined,
   ogType = "website",
   publishedTime,
   modifiedTime,
@@ -152,7 +152,7 @@ const structuredDataItems = [
   
   {
     structuredDataItems.map((item) => (
-      <script type="application/ld+json" set:html={JSON.stringify(item)} />
+      <script type="application/ld+json" set:html={JSON.stringify(item).replace(/</g, "\\u003c")} />
     ))
   }
   <slot name="head" />

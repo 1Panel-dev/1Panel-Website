@@ -3,6 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Statistics from "../components/Statistics.astro";
+import ProductPreview from "../components/ProductPreview.astro";
+import previewImage from "../../public/images/enterprise-skills-hub.png";
 import { Icon } from "astro-icon/components";
 import {
   SITE_URL,
@@ -110,8 +112,8 @@ const skillsHubSchema = {
   description={pageDescription}
   canonical="/skills-hub.html"
   image="/images/enterprise-skills-hub.png"
-  imageWidth={3432}
-  imageHeight={2172}
+  imageWidth={previewImage.width}
+  imageHeight={previewImage.height}
   imageAlt="1Panel Skills 仓库"
   keywords={[
     "1Panel Skills 仓库",
@@ -167,11 +169,10 @@ const skillsHubSchema = {
           <div class="fade-in-up mt-8" style="animation-delay: 0.35s;">
             <div class="relative overflow-hidden rounded-lg shadow-2xl shadow-blue-100/70">
               <div class="relative overflow-hidden rounded-lg bg-gray-50">
-                <img
-                  src="/images/enterprise-skills-hub.png"
+                <ProductPreview
+                  src={previewImage}
                   alt="1Panel Skills 仓库功能介绍"
                   class="h-auto w-full object-cover"
-                  loading="eager"
                 />
               </div>
             </div>
