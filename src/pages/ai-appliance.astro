@@ -90,93 +90,147 @@ const operationPoints = [
   "一机覆盖多模型与多场景。",
 ];
 
-const pricingPlans = [
+const pricingTabs = [
   {
-    id: "方案一",
-    title: "1Panel AI 一体机（方案一）",
-    gpuType: "NVIDIA GB10",
-    compute: "GB10 × 1",
-    vram: "合计 128G 共享显存",
-    models: ["Qwen4-35B-A3B"],
-    scenes: ["AI 助理", "知识库问答", "AI 工作流"],
-    software: ["1Panel 企业版（含 AI 网关）", "MaxKB 社区版/专业版/企业版（选配）"],
-    chassis: "桌面小盒子",
-    chassisHref: "/1panel-for-gb10.html",
-    chassisDoc: "1Panel for GB10 解决方案",
-    accent: "blue",
+    id: "desktop",
+    label: "桌面方案",
+    plans: [
+      {
+        id: "单 GB10 方案",
+        title: "1Panel AI 一体机（单 GB10 方案）",
+        gpuType: "NVIDIA GB10",
+        compute: "GB10 × 1",
+        vram: "合计 128G 共享显存",
+        models: ["Qwen4-35B-A3B"],
+        scenes: ["AI 助理", "知识库问答", "AI 工作流"],
+        software: ["1Panel 企业版（含 AI 网关）", "MaxKB 社区版/专业版/企业版（选配）"],
+        chassis: "桌面小盒子",
+        chassisHref: "/1panel-for-gb10.html",
+        chassisDoc: "1Panel for GB10 解决方案",
+        accent: "blue",
+      },
+      {
+        id: "双 GB10 互联方案",
+        title: "1Panel AI 一体机（双 GB10 互联方案）",
+        gpuType: "NVIDIA GB10",
+        compute: "GB10 × 2",
+        vram: "合计 256G 共享显存",
+        models: ["Qwen3.8-Flash-Next", "DeepSeek-V4-Flash"],
+        scenes: ["知识库问答", "AI 工作流", "AI 编程", "AI 办公"],
+        software: ["1Panel 企业版（含 AI 网关）", "MaxKB 社区版/专业版/企业版（选配）"],
+        chassis: "桌面级小型机柜",
+        chassisHref: "/1panel-for-gb10.html",
+        chassisDoc: "1Panel for GB10 解决方案",
+        accent: "blue",
+      },
+      {
+        id: "四 GB10 集群方案",
+        title: "1Panel AI 一体机（四 GB10 集群方案）",
+        gpuType: "NVIDIA GB10",
+        compute: "GB10 × 4",
+        vram: "合计 512G 共享显存",
+        models: ["DeepSeek-V4.1-Flash"],
+        scenes: ["知识库问答", "AI 工作流", "AI 编程", "AI 办公"],
+        software: ["1Panel 企业版（含 AI 网关）", "MaxKB 社区版/专业版/企业版（选配）"],
+        chassis: "桌面级小型机柜",
+        chassisHref: "/1panel-for-gb10.html",
+        chassisDoc: "1Panel for GB10 解决方案",
+        accent: "blue",
+        hot: "HOT",
+      },
+    ],
   },
   {
-    id: "方案二",
-    title: "1Panel AI 一体机（方案二）",
-    gpuType: "NVIDIA RTX Pro 5000",
-    compute: "RTX Pro 5000 × 1",
-    vram: "合计 72G 显存",
-    models: ["Qwen4-35B-A3B","Qwen3.8-27B"],
-    scenes: ["知识库问答", "AI 工作流", "AI 编程", "AI 办公"],
-    software: ["1Panel 企业版（含 AI 网关）", "MaxKB 社区版/专业版/企业版（选配）"],
-    chassis: "旗舰工作站",
-    chassisHref: "/1panel-for-rtx-pro-5000.html",
-    chassisDoc: "1Panel for RTX Pro 5000 解决方案",
-    accent: "blue",
+    id: "workstation",
+    label: "工作站方案",
+    plans: [
+      {
+        id: "单卡工作站方案",
+        title: "1Panel AI 一体机（单卡工作站方案）",
+        gpuType: "NVIDIA RTX PRO 5000",
+        compute: "RTX Pro 5000 × 1",
+        vram: "合计 72G 显存",
+        models: ["Qwen4-35B-A3B", "Qwen3.8-27B"],
+        scenes: ["知识库问答", "AI 工作流", "AI 编程", "AI 办公"],
+        software: ["1Panel 企业版（含 AI 网关）", "MaxKB 社区版/专业版/企业版（选配）"],
+        chassis: "旗舰工作站",
+        chassisHref: "/1panel-for-rtx-pro-5000.html",
+        chassisDoc: "1Panel for RTX Pro 5000 解决方案",
+        accent: "blue",
+      },
+      {
+        id: "双卡工作站方案",
+        title: "1Panel AI 一体机（双卡工作站方案）",
+        gpuType: "NVIDIA RTX PRO 5000",
+        compute: "RTX Pro 5000 × 2",
+        vram: "合计 144G 显存",
+        models: ["Qwen4-35B-A3B", "Qwen3.8-27B", "Qwen3.8-Flash-Next"],
+        scenes: ["知识库问答", "AI 工作流应用", "AI 编程", "AI 办公"],
+        software: ["1Panel 企业版（含 AI 网关）", "MaxKB 社区版/专业版/企业版（选配）"],
+        chassis: "旗舰工作站",
+        chassisHref: "/1panel-for-rtx-pro-5000.html",
+        chassisDoc: "1Panel for RTX Pro 5000 解决方案",
+        accent: "blue",
+      },
+      {
+        id: "四卡工作站方案",
+        title: "1Panel AI 一体机（四卡工作站方案）",
+        gpuType: "NVIDIA RTX PRO 5000",
+        compute: "RTX Pro 5000 × 4",
+        vram: "合计 288G 显存",
+        models: ["Qwen3.8-Flash-Next", "DeepSeek-V4-Flash", "GLM-5.3-Flash"],
+        scenes: ["知识库问答", "AI 工作流", "AI 编程", "AI 办公"],
+        software: ["1Panel 企业版（含 AI 网关）", "MaxKB 社区版/专业版/企业版（选配）"],
+        chassis: "旗舰工作站",
+        chassisHref: "/1panel-for-rtx-pro-5000.html",
+        chassisDoc: "1Panel for RTX Pro 5000 解决方案",
+        accent: "blue",
+      },
+    ],
   },
   {
-    id: "方案三",
-    title: "1Panel AI 一体机（方案三）",
-    gpuType: "NVIDIA RTX Pro 5000",
-    compute: "RTX Pro 5000 × 2",
-    vram: "合计 144G 显存",
-    models: ["Qwen4-35B-A3B","Qwen3.8-27B","Qwen3.8-Flash-Next"],
-    scenes: ["知识库问答", "AI 工作流应用", "AI 编程", "AI 办公"],
-    software: ["1Panel 企业版（含 AI 网关）", "MaxKB 社区版/专业版/企业版（选配）"],
-    chassis: "旗舰工作站",
-    chassisHref: "/1panel-for-rtx-pro-5000.html",
-    chassisDoc: "1Panel for RTX Pro 5000 解决方案",
-    accent: "blue",
+    id: "server",
+    label: "服务器方案",
+    plans: [
+      {
+        id: "四卡服务器方案",
+        title: "1Panel AI 一体机（四卡服务器方案）",
+        gpuType: "NVIDIA RTX PRO 5000",
+        compute: "RTX Pro 5000 × 4",
+        vram: "合计 288G 显存",
+        models: ["Qwen3.8-Flash-Next", "DeepSeek-V4-Flash", "GLM-5.3-Flash"],
+        scenes: ["知识库问答", "AI 工作流", "AI 编程", "AI 办公"],
+        software: ["1Panel 企业版（含 AI 网关）", "MaxKB 社区版/专业版/企业版（选配）"],
+        chassis: "机架服务器",
+        chassisHref: "/1panel-for-rtx-pro-5000.html",
+        chassisDoc: "1Panel for RTX Pro 5000 解决方案",
+        accent: "blue",
+      },
+      {
+        id: "八卡服务器方案",
+        title: "1Panel AI 一体机（八卡服务器方案）",
+        gpuType: "NVIDIA RTX PRO 5000",
+        compute: "RTX Pro 5000 × 8",
+        vram: "合计 576G 显存",
+        models: ["Qwen3.8-Flash-Next", "GLM-5.3-Flash", "DeepSeek-V4.1-Flash"],
+        scenes: ["知识库问答", "AI 工作流", "AI 编程", "AI 办公"],
+        software: ["1Panel 企业版（含 AI 网关）", "MaxKB 社区版/专业版/企业版（选配）"],
+        chassis: "机架服务器",
+        chassisHref: "/1panel-for-rtx-pro-5000.html",
+        chassisDoc: "1Panel for RTX Pro 5000 解决方案",
+        accent: "blue",
+      },
+    ],
   },
-  {
-    id: "方案四",
-    title: "1Panel AI 一体机（方案四）",
-    gpuType: "NVIDIA GB10",
-    compute: "GB10 × 2 或 4",
-    vram: "合计 256G - 512G 共享显存",
-    models: ["Qwen3.8-Flash-Next","DeepSeek-V4-Flash","DeepSeek-V4.1-Flash"],
-    scenes: ["知识库问答", "AI 工作流", "AI 编程", "AI 办公"],
-    software: ["1Panel 企业版（含 AI 网关）", "MaxKB 社区版/专业版/企业版（选配）"],
-    chassis: "桌面级小型机柜",
-    chassisHref: "/1panel-for-gb10.html",
-    chassisDoc: "1Panel for GB10 解决方案",
-    accent: "blue",
-    hot: "HOT",
-  },
-  {
-    id: "方案五",
-    title: "1Panel AI 一体机（方案五）",
-    gpuType: "NVIDIA RTX Pro 5000",
-    compute: "RTX Pro 5000 × 4",
-    vram: "合计 288G 显存",
-    models: ["Qwen3.8-Flash-Next","DeepSeek-V4-Flash","GLM-5.3-Flash"],
-    scenes: ["知识库问答", "AI 工作流", "AI 编程", "AI 办公"],
-    software: ["1Panel 企业版（含 AI 网关）", "MaxKB 社区版/专业版/企业版（选配）"],
-    chassis: "旗舰工作站",
-    chassisHref: "/1panel-for-rtx-pro-5000.html",
-    chassisDoc: "1Panel for RTX Pro 5000 解决方案",
-    accent: "blue",
-  },
-  {
-    id: "方案六",
-    title: "1Panel AI 一体机（方案六）",
-    gpuType: "NVIDIA RTX Pro 5000",
-    compute: "RTX Pro 5000 × 8 ",
-    vram: "合计 576G 显存",
-    models: ["Qwen3.8-Flash-Next","DeepSeek-V4-Flash","GLM-5.3-Flash","DeepSeek-V4.1-Flash"],
-    scenes: ["知识库问答", "AI 工作流", "AI 编程", "AI 办公"],
-    software: ["1Panel 企业版（含 AI 网关）", "MaxKB 社区版/专业版/企业版（选配）"],
-    chassis: "机架服务器、办公室级液冷超节点",
-    chassisHref: "/1panel-for-rtx-pro-5000.html",
-    chassisDoc: "1Panel for RTX Pro 5000 解决方案",
-    accent: "blue",
-    hot: "HOT",
-  },
+];
+
+// 4 GB10 集群方案组成，口径与 /1panel-for-gb10.html 保持一致
+const hotPlanSpecs = [
+  { label: "算力节点", value: "4 × FusionXpark GB10（2TB 版），合计 512GB 共享显存" },
+  { label: "高速组网", value: "1 × 400G 交换机，组成高速 RDMA 网络" },
+  { label: "桌面级小型机柜", value: "10 寸 6U 机柜，集中收纳节点与交换机" },
+  { label: "模型", value: "DeepSeek V4.1 Flash，官方 FP8 + FP4 混合精度，权重约 511GB" },
+  { label: "管理平台", value: "1Panel 企业版（含 AI 网关）：模型部署、运行监控与 Token 服务发布" },
 ];
 
 // 4 GB10 集群压测数据（升级后），口径与 /1panel-for-gb10.html 保持一致
@@ -270,7 +324,6 @@ const featuredSlugs = [
   "1panel-ai-appliance-plan3-benchmark",
   "dual-gb10-deepseek-v4-flash-benchmark",
   "qwen3-8-27b-private-deployment",
-  "deepseek-v4-flash-private-deployment-report",
 ];
 
 const featuredPosts = (blogData as Array<{
@@ -527,23 +580,57 @@ const productSchema = {
               <span class="text-1panel-gradient">方案与报价</span>
             </h2>
             <p class="section-subtitle text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-              1Panel 一体机提供六大预制方案，全面满足不同企业、不同场景的 AI 落地需求。
+              1Panel AI 一体机提供桌面、工作站、服务器三类共八款预制方案，全面满足不同企业、不同场景的 AI 落地需求。
             </p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {pricingPlans.map((plan, index) => {
-              const c = accentMap[plan.accent];
-              return (
-                <article
-                  aria-labelledby={`pricing-plan-${index + 1}-title`}
-                  class="group relative flex flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+          <!-- 方案分类 Tab -->
+          <div class="mb-8 flex justify-center">
+            <div
+              role="tablist"
+              aria-label="1Panel AI 一体机方案分类"
+              class="inline-flex max-w-full flex-wrap items-center justify-center gap-1 rounded-2xl border border-gray-100 bg-gray-50 p-1.5 shadow-sm"
+            >
+              {pricingTabs.map((tab, tabIndex) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`pricing-tab-${tab.id}`}
+                  aria-controls={`pricing-panel-${tab.id}`}
+                  aria-selected={tabIndex === 0 ? "true" : "false"}
+                  tabindex={tabIndex === 0 ? 0 : -1}
+                  data-pricing-tab={tab.id}
+                  class="rounded-xl px-6 py-2.5 text-sm font-bold text-gray-500 transition-all duration-200 hover:text-1panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300 aria-selected:bg-white aria-selected:text-1panel aria-selected:shadow-sm sm:px-9 sm:text-base"
                 >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="mb-12">
+            {pricingTabs.map((tab, tabIndex) => (
+              <div
+                id={`pricing-panel-${tab.id}`}
+                role="tabpanel"
+                aria-labelledby={`pricing-tab-${tab.id}`}
+                data-pricing-panel={tab.id}
+                class={tabIndex === 0 ? "" : "hidden"}
+              >
+                <div class="flex flex-wrap justify-center gap-6">
+                  {tab.plans.map((plan, planIndex) => {
+                    const c = accentMap[plan.accent];
+                    const headingId = `pricing-plan-${tab.id}-${planIndex + 1}-title`;
+                    return (
+                      <article
+                        aria-labelledby={headingId}
+                        class="group relative flex w-full flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)]"
+                      >
                   <div class="flex flex-1 flex-col p-6">
                     <div class="mb-4 flex items-start justify-between gap-2">
                       <div class="flex min-w-0 flex-wrap items-center gap-2">
                         <h3
-                          id={`pricing-plan-${index + 1}-title`}
+                          id={headingId}
                           aria-label={plan.title}
                           class={`inline-flex items-center whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-bold ${c.vramBg} ${c.vramText}`}
                         >
@@ -671,125 +758,102 @@ const productSchema = {
                       )}
                     </a>
                   </div>
-                </article>
-              );
-            })}
+                      </article>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- 热门方案介绍：4 GB10 集群方案 -->
+      <section id="hot-plan" class="section-padding border-t border-gray-100 bg-gradient-to-b from-blue-50/50 to-white">
+        <div class="container-custom">
+          <div class="mx-auto max-w-3xl text-center">
+            <h2 class="text-4xl font-bold text-gray-800 lg:text-5xl">
+              <span class="text-1panel-gradient">热门方案介绍</span>
+            </h2>
+            <p class="mt-6 text-xl leading-relaxed text-gray-600">
+              4 个 GB10 节点通过一台 400G 交换机组成高速 RDMA 网络，合计
+              <span class="whitespace-nowrap">512GB 共享显存</span>，运行
+              <span class="whitespace-nowrap">DeepSeek-V4.1-Flash</span>，并由 1Panel 企业版完成全生命周期的部署和管理。
+            </p>
           </div>
 
-          <div id="pricing-contact" class="scroll-mt-28 rounded-2xl border border-blue-100 bg-gradient-to-r from-blue-50 to-white p-6 shadow-md sm:p-8 lg:p-10">
-            <!-- 压测数据面板（方案四） -->
-            <div class="mb-6 flex flex-col rounded-2xl border-2 border-blue-200 bg-gradient-to-br from-blue-50 via-white to-blue-50 px-6 py-5 shadow-lg ring-1 ring-blue-100">
-              <div class="mb-3 flex flex-col gap-1.5">
-                <span class="inline-flex h-5 w-fit items-center rounded-full bg-gradient-to-r from-orange-500 to-red-500 px-2 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">方案四压测报告</span>
-                <h4 class="text-base font-extrabold leading-snug text-gray-900">4 台 GB10 集群部署 DeepSeek-V4.1-Flash</h4>
-                <div class="text-[11px] font-semibold text-blue-700">10 路并发 · 每请求输入 84K Tokens / 输出 1K Tokens · 90% 缓存命中</div>
+          <!-- 压测数据 -->
+          <div class="mt-10 rounded-xl border border-blue-100 bg-white p-6 shadow-sm sm:p-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <p class="text-sm font-bold text-gray-900">压测数据</p>
+                <a
+                  href="/blog/1panel-ai-appliance-plan4-upgrade-benchmark.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group inline-flex items-center gap-1 text-xs font-semibold text-blue-700 transition-colors duration-200 hover:text-blue-800"
+                >
+                  查看详细测评报告
+                  <Icon name="carbon:arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                </a>
               </div>
-              <div class="rounded-lg border border-gray-200 bg-white">
-                <dl class="grid grid-cols-2 gap-px bg-gray-100 sm:grid-cols-4">
-                  {benchStats.map((item) => (
-                    <div class="bg-white px-4 py-3.5">
-                      <dt class="flex items-baseline gap-x-1">
-                        <span class="text-2xl font-extrabold leading-none text-1panel lg:text-3xl">{item.value}</span>
-                        <span class="text-xs font-semibold text-gray-500">{item.unit}</span>
-                      </dt>
-                      <dd class="mt-2 text-xs leading-relaxed text-gray-600">{item.label}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
+              <p class="text-xs leading-relaxed text-gray-500">
+                10 路并发 · 每请求输入 84K Tokens / 输出 1K Tokens · 90% 缓存命中
+              </p>
+            </div>
+            <dl class="mt-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+              {benchStats.map((item) => (
+                <div class="rounded-lg bg-blue-50/70 px-4 py-3.5">
+                  <dt class="flex items-baseline gap-x-1">
+                    <span class="text-2xl font-extrabold leading-none text-1panel lg:text-3xl">{item.value}</span>
+                    <span class="text-xs font-semibold text-gray-500">{item.unit}</span>
+                  </dt>
+                  <dd class="mt-2 text-xs leading-relaxed text-gray-600">{item.label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <!-- 整机产品图 + 方案组成 -->
+          <div class="mt-10 grid grid-cols-1 gap-6 lg:mt-12 xl:grid-cols-[1.12fr_0.88fr] xl:items-stretch xl:gap-8">
+            <figure class="group relative overflow-hidden rounded-xl shadow-sm ring-1 ring-slate-900/5">
+              <img
+                src="/images/gb10/1p-gb10-cluster-4x.webp"
+                alt="4 台 GB10 装入 10 寸 6U 桌面机柜，通过一台 400G 交换机组成高速 RDMA 网络，节点地址为 10.0.1.1 至 10.0.1.4"
+                width="1300"
+                height="650"
+                class="block h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                loading="lazy"
+                decoding="async"
+              />
               <a
-                href="/blog/1panel-ai-appliance-plan4-upgrade-benchmark.html"
+                href="https://www.bilibili.com/video/BV1ypkyzWELY/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group mt-auto inline-flex items-center gap-1 pt-3 text-xs font-semibold text-blue-700 transition-colors duration-200 hover:text-blue-800"
+                class="absolute inset-0 flex items-end justify-end p-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500 sm:p-4"
+                aria-label="在哔哩哔哩观看 4 台 GB10 沉浸式装机视频，时长 48 秒（新窗口打开）"
               >
-                查看方案四升级实测报告
-                <Icon name="carbon:arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                <span class="inline-flex items-center gap-2 rounded-full bg-slate-900/75 py-1.5 pl-1.5 pr-3 text-xs font-bold leading-none text-white shadow-lg ring-1 ring-white/20 backdrop-blur-sm transition-colors duration-300 group-hover:bg-slate-900/90 group-hover:ring-white/35 sm:py-2 sm:pl-2 sm:pr-3.5 sm:text-sm">
+                  <span class="flex h-5 w-5 items-center justify-center rounded-full bg-white text-slate-900 transition-transform duration-300 group-hover:scale-110 sm:h-6 sm:w-6">
+                    <Icon name="carbon:play-filled" class="h-3 w-3 translate-x-[1px] sm:h-3.5 sm:w-3.5" />
+                  </span>
+                  沉浸式装机视频
+                  <span class="hidden text-[11px] font-semibold text-white/60 sm:inline">00:48</span>
+                </span>
               </a>
-            </div>
+            </figure>
 
-            <div class="grid grid-cols-1 gap-6 xl:grid-cols-2 xl:items-stretch">
-              <!-- 方案六 8 卡实测报告 -->
-              <div class="mx-auto flex w-full max-w-2xl flex-col rounded-2xl border-2 border-blue-200 bg-gradient-to-br from-blue-50 via-white to-blue-50 px-6 py-5 shadow-lg ring-1 ring-blue-100">
-                  <div class="mb-3 flex flex-col gap-1.5">
-                    <span class="inline-flex h-5 w-fit items-center rounded-full bg-gradient-to-r from-orange-500 to-red-500 px-2 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">方案六测试报告</span>
-                    <h4 class="text-base font-extrabold leading-snug text-gray-900">8 卡部署 DeepSeek-V4.1-Flash</h4>
-                    <div class="text-[11px] font-semibold text-blue-700">8 × RTX Pro 5000 Blackwell 72GB</div>
+            <div class="flex flex-col rounded-xl border border-blue-100 bg-white p-5 shadow-sm sm:p-6">
+              <dl aria-label="方案组成" class="flex flex-1 flex-col justify-center divide-y divide-blue-100">
+                {hotPlanSpecs.map((spec) => (
+                  <div class="flex items-baseline gap-x-4 py-3">
+                    <dt class="w-[5.5rem] shrink-0 text-xs font-semibold leading-relaxed tracking-wide text-gray-500">
+                      {spec.label}
+                    </dt>
+                    <dd class="text-sm leading-relaxed text-gray-700">{spec.value}</dd>
                   </div>
-                  <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white text-sm">
-                    <div class="grid grid-cols-[6.25rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3 bg-gray-50 px-4 py-2.5 text-xs font-semibold text-gray-600">
-                      <span class="whitespace-nowrap">指标</span>
-                      <span class="whitespace-nowrap text-left">通用业务</span>
-                      <span class="whitespace-nowrap text-right">AI 编程 / Agent</span>
-                    </div>
-                    <div class="grid grid-cols-[6.25rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3 border-t border-gray-100 px-4 py-2.5">
-                      <span class="whitespace-nowrap text-gray-600">单并发 TTFT</span>
-                      <span class="whitespace-nowrap text-left font-bold tabular-nums text-blue-800">0.17s</span>
-                      <span class="whitespace-nowrap text-right font-bold tabular-nums text-blue-800">1.08s</span>
-                    </div>
-                    <div class="grid grid-cols-[6.25rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3 border-t border-gray-100 px-4 py-2.5">
-                      <span class="whitespace-nowrap text-gray-600">整机峰值吞吐</span>
-                      <span class="whitespace-nowrap text-left font-bold tabular-nums text-blue-800">~450 token/s</span>
-                      <span class="whitespace-nowrap text-right font-bold tabular-nums text-blue-800">~454 token/s</span>
-                    </div>
-                    <div class="grid grid-cols-[6.25rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3 border-t border-gray-100 px-4 py-2.5">
-                      <span class="whitespace-nowrap text-gray-600">单并发单路吞吐</span>
-                      <span class="whitespace-nowrap text-left font-bold tabular-nums text-blue-800">117 token/s</span>
-                      <span class="whitespace-nowrap text-right font-bold tabular-nums text-blue-800">179 token/s</span>
-                    </div>
-                    <div class="grid grid-cols-[6.25rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3 border-t border-gray-100 px-4 py-2.5">
-                      <span class="whitespace-nowrap text-gray-600">建议并发</span>
-                      <span class="whitespace-nowrap text-left font-bold tabular-nums text-blue-800">8–12 路</span>
-                      <span class="whitespace-nowrap text-right font-bold tabular-nums text-blue-800">10–16 路</span>
-                    </div>
-                  </div>
-                  <p class="mt-2 text-xs leading-relaxed text-gray-500">负载条件：通用业务 输入 1,024 / 输出 256；编程场景 64K 输入、90% Prefix Cache 命中率</p>
-                  <a href="/blog/1panel-ai-appliance-plan6-benchmark.html" target="_blank" rel="noopener noreferrer" class="group mt-auto inline-flex items-center gap-1 pt-3 text-xs font-semibold text-blue-700 transition-colors duration-200 hover:text-blue-800">
-                    查看方案六完整实测报告
-                    <Icon name="carbon:arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </a>
-                </div>
-
-                <!-- 方案五双模型实测对比 -->
-                <div class="mx-auto flex w-full max-w-2xl flex-col rounded-2xl border-2 border-blue-200 bg-gradient-to-br from-blue-50 via-white to-blue-50 px-6 py-5 shadow-lg ring-1 ring-blue-100">
-                  <div class="mb-3 flex flex-col gap-1.5">
-                    <span class="inline-flex h-5 w-fit items-center rounded-full bg-gradient-to-r from-orange-500 to-red-500 px-2 text-[10px] font-bold uppercase tracking-wider text-white shadow-sm">方案五测试报告</span>
-                    <h4 class="text-base font-extrabold leading-snug text-gray-900">双模型实测对比</h4>
-                    <div class="text-[11px] font-semibold text-blue-700">4 × RTX Pro 5000 Blackwell 72GB</div>
-                  </div>
-                  <div class="overflow-x-auto rounded-lg border border-gray-200 bg-white text-sm">
-                    <div class="grid grid-cols-[6.25rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3 bg-gray-50 px-4 py-2.5 text-xs font-semibold text-gray-600">
-                      <span class="whitespace-nowrap">指标</span>
-                      <a href="/blog/1panel-ai-appliance-plan5-benchmark.html" target="_blank" rel="noopener noreferrer" class="text-left font-bold leading-tight text-amber-700 underline decoration-amber-300 underline-offset-2 hover:text-amber-800">Qwen3.8-Flash-Next</a>
-                      <a href="/blog/1panel-ai-appliance-plan5-benchmark.html" target="_blank" rel="noopener noreferrer" class="text-right font-bold leading-tight text-blue-800 underline decoration-blue-300 underline-offset-2 hover:text-blue-900">DeepSeek-V4-Flash</a>
-                    </div>
-                    <div class="grid grid-cols-[6.25rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3 border-t border-gray-100 px-4 py-2.5">
-                      <span class="whitespace-nowrap text-gray-600">并发</span>
-                      <span class="whitespace-nowrap text-left font-bold tabular-nums text-amber-700">12 路</span>
-                      <span class="whitespace-nowrap text-right font-bold tabular-nums text-blue-800">8 路</span>
-                    </div>
-                    <div class="grid grid-cols-[6.25rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3 border-t border-gray-100 px-4 py-2.5">
-                      <span class="whitespace-nowrap text-gray-600">首字延时 TTFT</span>
-                      <span class="whitespace-nowrap text-left font-bold tabular-nums text-amber-700">&lt; 5s</span>
-                      <span class="whitespace-nowrap text-right font-bold tabular-nums text-blue-800">&lt; 10s</span>
-                    </div>
-                    <div class="grid grid-cols-[6.25rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3 border-t border-gray-100 px-4 py-2.5">
-                      <span class="whitespace-nowrap text-gray-600">聚合解码吞吐</span>
-                      <span class="whitespace-nowrap text-left font-bold tabular-nums text-amber-700">~400 token/s</span>
-                      <span class="whitespace-nowrap text-right font-bold tabular-nums text-blue-800">~200 token/s</span>
-                    </div>
-                    <div class="grid grid-cols-[6.25rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-x-3 border-t border-gray-100 px-4 py-2.5">
-                      <span class="whitespace-nowrap text-gray-600">单流解码速度</span>
-                      <span class="whitespace-nowrap text-left font-bold tabular-nums text-amber-700">~33 token/s</span>
-                      <span class="whitespace-nowrap text-right font-bold tabular-nums text-blue-800">~25 token/s</span>
-                    </div>
-                  </div>
-                  <p class="mt-2 text-xs leading-relaxed text-gray-500">负载条件：平均输入 ~90k / 输出 ~500 / 缓存命中率 ~91%</p>
-                  <a href="/blog/1panel-ai-appliance-plan5-benchmark.html" target="_blank" rel="noopener noreferrer" class="group mt-auto inline-flex items-center gap-1 pt-3 text-xs font-semibold text-blue-700 transition-colors duration-200 hover:text-blue-800">
-                    查看方案五完整实测对比
-                    <Icon name="carbon:arrow-right" class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-                  </a>
-                </div>
+                ))}
+              </dl>
             </div>
           </div>
         </div>
@@ -869,5 +933,40 @@ const productSchema = {
       </section>
     </main>
     <Footer />
+    <script is:inline>
+      (() => {
+        const section = document.getElementById("pricing");
+        if (!section) return;
+        const tabs = Array.from(section.querySelectorAll("[data-pricing-tab]"));
+        const panels = Array.from(section.querySelectorAll("[data-pricing-panel]"));
+        if (!tabs.length || !panels.length) return;
+
+        const activate = (id, moveFocus = false) => {
+          tabs.forEach((tab) => {
+            const selected = tab.dataset.pricingTab === id;
+            tab.setAttribute("aria-selected", selected ? "true" : "false");
+            tab.tabIndex = selected ? 0 : -1;
+            if (selected && moveFocus) tab.focus();
+          });
+          panels.forEach((panel) => {
+            panel.classList.toggle("hidden", panel.dataset.pricingPanel !== id);
+          });
+        };
+
+        tabs.forEach((tab, index) => {
+          tab.addEventListener("click", () => activate(tab.dataset.pricingTab));
+          tab.addEventListener("keydown", (event) => {
+            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+            event.preventDefault();
+            let next = index;
+            if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+            if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+            if (event.key === "Home") next = 0;
+            if (event.key === "End") next = tabs.length - 1;
+            activate(tabs[next].dataset.pricingTab, true);
+          });
+        });
+      })();
+    </script>
   </Fragment>
 </Layout>

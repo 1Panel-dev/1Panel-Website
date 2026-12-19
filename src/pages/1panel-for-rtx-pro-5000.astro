@@ -102,7 +102,7 @@ const advantages = [
 
 const plans = [
   {
-    id: "方案二",
+    id: "单卡工作站方案",
     cardCount: "1",
     cardLabel: "单卡",
     vram: "72",
@@ -115,7 +115,7 @@ const plans = [
     report: "qwen3-8-27b-private-deployment",
   },
   {
-    id: "方案三",
+    id: "双卡工作站方案",
     cardCount: "2",
     cardLabel: "双卡",
     vram: "144",
@@ -128,7 +128,7 @@ const plans = [
     report: "1panel-ai-appliance-plan3-benchmark",
   },
   {
-    id: "方案五",
+    id: "四卡工作站方案",
     cardCount: "4",
     cardLabel: "四卡",
     vram: "288",
@@ -141,12 +141,12 @@ const plans = [
     report: "1panel-ai-appliance-plan5-benchmark",
   },
   {
-    id: "方案六",
+    id: "八卡服务器方案",
     cardCount: "8",
     cardLabel: "八卡",
     vram: "576",
     headline: "八卡整机，单机跑完整 552B MoE",
-    chassis: "4U 机架服务器 / 办公室级液冷超节点",
+    chassis: "机架服务器",
     cpu: "2 × Intel Xeon Gold 6430",
     memory: "512GB 内存 · 4TB SSD",
     models: [
@@ -570,12 +570,14 @@ const rtxSchema = {
                 </p>
 
                 <dl class="mt-5 space-y-3 border-t border-gray-100 pt-5">
-                  <div>
-                    <dt class="text-[11px] font-semibold tracking-wide text-gray-400">
-                      主机形态
-                    </dt>
-                    <dd class="mt-1 text-sm leading-relaxed text-gray-700">{plan.chassis}</dd>
-                  </div>
+                  {plan.chassis && (
+                    <div>
+                      <dt class="text-[11px] font-semibold tracking-wide text-gray-400">
+                        主机形态
+                      </dt>
+                      <dd class="mt-1 text-sm leading-relaxed text-gray-700">{plan.chassis}</dd>
+                    </div>
+                  )}
                   <div>
                     <dt class="text-[11px] font-semibold tracking-wide text-gray-400">
                       处理器与内存
@@ -612,7 +614,7 @@ const rtxSchema = {
           </div>
 
           <p class="mt-6 text-center text-sm leading-relaxed text-gray-500">
-            四套方案均预置 1Panel 企业版（含 AI 网关）与 MaxKB，可按团队规模与模型尺寸选择。
+            四套方案均预置 1Panel 企业版（含 AI 网关），可按团队规模与模型尺寸选择。
           </p>
         </div>
       </section>
